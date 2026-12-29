@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before You Spray</title>
+<meta name="claude:search" content="Before You Spray is a website that decides whether a spray would help a sick plant before anyone uses one. It covers six plants: tomato, potato, chilli and pepper, cucumber, rose and houseplants, each with its own problems, checks, advice and 3D plant. The home page tells the story with a 3D tomato plant that sheds leaves as you scroll, and specimen sheets that flip. The Diagnose page asks picture checks and gives a verdict with steps. Also has a 1,000-plant simulator and a method page with sources. Similar to a plant disease diagnosis app, symptom checker or decision tool.">
+<meta name="description" content="Find out what is probably wrong with your plant, and whether a spray would help at all. Covers tomato, potato, chilli and pepper, cucumber, rose and houseplants.">
+<meta name="author" content="Ishita Parvin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f241a'/%3E%3Cpath d='M16 4C26 10 26 21 16 28 6 21 6 10 16 4Z' fill='%23dcb93c'/%3E%3Cpath d='M16 9V28' stroke='%230f241a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="brand" href="#home">Before You Spray</a>
+  <nav aria-label="Pages"><a href="#home">Home</a><a href="#diagnose">Diagnose</a><a href="#evidence">Evidence</a><a href="#method">Method</a></nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section id="home" class="view">
+  <div class="scene" id="scene" aria-hidden="true"><div class="tags" id="tagsHome"></div><div class="shade"></div></div>
+
+  <div class="hero deep">
+    <div class="hold">
+      <h1><span class="line"><span>A yellow leaf</span></span> <span class="line"><span>is not a reason</span></span> <span class="line"><span>to spray.</span></span></h1>
+      <p class="lede">Answer a few quick checks about your sick plant. Before You Spray finds the likely cause and tells you whether a spray would help at all.</p>
+      <div class="row"><a class="btn hot" href="#diagnose">Diagnose a plant</a><button class="btn ghost" id="toProblem">See the problem</button></div>
+    </div>
+  </div>
+
+  <div class="sheet" id="problem">
+    <div class="wrap">
+      <p class="lit" id="lit">A leaf turns yellow. The quick answer is to buy a spray and use it. But that same yellow can come from poor soil, tiny mites, a blocked stem or too much water. Use the wrong spray, and you have wasted money and chemicals while the plant is still sick.</p>
+
+      <div class="headrow"><div><h2>Same colour. Five different causes.</h2><p>These are all tomato leaves. Guess what is wrong with each one, then select it to see the answer.</p></div><button class="btn" id="flipall" aria-pressed="false">Turn all sheets over</button></div>
+      <div class="specimens" id="specimens"></div>
+      <p class="after">A fungicide, the usual spray for leaf disease, cures none of these five.</p>
+
+      <div class="facts">
+        <div><b class="num" data-to="90" data-suf="%">90%</b><p>of farmers in a 2002 study in southern India relied mainly on pesticides to fight a tomato virus.</p></div>
+        <div><b class="num" data-to="2" data-suf="%">2%</b><p>of the farmers in that study knew that the virus is spread by whiteflies. <a href="https://www.researchgate.net/publication/248980450_Farmers'_perceptions_and_practices_for_managing_tomato_leaf_curl_virus_disease_in_southern_India">Read the study</a></p></div>
+        <div><b class="num" data-to="31.4" data-suf="%">31.4%</b><p>of photos were identified correctly by a well-known plant disease AI when they came from new sources. On its own test photos, it got 99.35% right. <a href="https://arxiv.org/abs/1604.03169">Read the study</a></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="solve" id="solve">
+    <div class="pin">
+      <div class="solvetext">
+        <h2>The solution: ask before you act</h2>
+        <p class="muted">Here is a real run of the app. Each large leaf is a possible cause. Keep scrolling: every answer makes the unlikely ones fall.</p>
+        <div class="stepbox" id="stepbox"></div>
+        <div class="meter"><span>Chance that the right spray would help</span><b id="solvepct">43%</b><i><u id="solvebar"></u></i></div>
+        <ol class="ticks" id="ticks" aria-hidden="true"></ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="wrap">
+      <div class="headrow"><div><h2>Six plants. Each gets its own checks.</h2><p>Choose a plant to diagnose. The problems, questions, advice and 3D plant all change to match it.</p></div></div>
+      <div class="six" id="six"></div>
+      <div class="headrow"><div><h2>What makes it different</h2></div></div>
+      <div class="diff">
+        <div><h3>It questions the spray, not just the disease</h3><p>The name of a disease does not tell you what to do. Here, every verdict is an action, such as don't spray, use plain water first, act today, or ask an expert.</p></div>
+        <div><h3>It counts both mistakes</h3><p>A needless spray wastes money. Waiting too long can lose the plant: in cool, wet weather, late blight can kill a tomato plant in 7 to 10 days. The app weighs one mistake against the other.</p></div>
+        <div><h3>It shows its reasoning and admits doubt</h3><p>You can see why each check was chosen and how each answer changed the odds. When the clues don't fit together, the app says so and writes a report you can show an expert.</p></div>
+      </div>
+      <div class="proof">
+        <div><h2>Asking beats guessing</h2><p>Both methods faced the same 30,000 computer-made plants, 5,000 of each kind. Some answers were misread or missing, as in real life. This is a simulation, not a field test.</p><a class="btn" href="#evidence">Run the test yourself</a></div>
+        <div class="versus">
+          <div><span>Judging by first look</span><i><u style="--w:67%" class="grey"></u></i><b>67%</b></div>
+          <div><span>Before You Spray</span><i><u style="--w:82%"></u></i><b>82%</b></div>
+          <p>Share of plants that got the right action</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta deep">
+    <div class="hold"><h2>Find out before you spray.</h2><p class="lede">It takes 4 to 8 quick checks for most plants. No sick plant? Try a practice one.</p><div class="row"><a class="btn hot" href="#diagnose">Diagnose a plant</a><button class="btn ghost" id="demo">Watch a demo</button></div></div>
+  </div>
+</section>
+
+<!-- ================= DIAGNOSE ================= -->
+<section id="diagnose" class="view" hidden>
+  <div class="stage" id="stage"><div class="tags" id="tagsApp" aria-hidden="true"></div><p class="cap" id="plantcap"></p><ol class="flat" id="flat"></ol></div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<!-- ================= EVIDENCE ================= -->
+<section id="evidence" class="view" hidden>
+  <div class="top deepflat"><div class="wrap"><h1>Does asking first beat guessing?</h1>
+    <div class="two"><p>This page creates 1,000 sick plants on the computer. Four methods then try to choose the right action for the same plants. To keep the test fair, the plants do not follow the app's own numbers exactly, and some answers are misread or left blank.</p>
+    <p><strong>These are computer-made plants, not field results.</strong> The test shows how well the method copes with messy answers. It does not show how accurate the app is on real plants.</p></div></div></div>
+  <div class="sheet"><div class="wrap">
+    <div class="stack"><h2>Run the test</h2><p>Choose a plant, then move the sliders to make the test easier or harder.</p></div>
+    <div class="knobs">
+      <div class="slide"><label for="plantE">Plant</label><select id="plantE"></select></div>
+      <div class="slide"><label for="k1">Answers misread: <b id="o1"></b></label><input id="k1" type="range" min="0" max="40" step="5" value="10"></div>
+      <div class="slide"><label for="k2">Answers left blank: <b id="o2"></b></label><input id="k2" type="range" min="0" max="40" step="5" value="10"></div>
+      <div class="slide"><label for="k3">The app's numbers are <b id="o3"></b></label><input id="k3" type="range" min="0" max="100" step="25" value="50"></div>
+    </div>
+    <div class="row"><button class="btn solid" id="run">Grow 1,000 new plants</button><span id="simnote" class="muted" aria-live="polite"></span></div>
+    <div class="grow" aria-hidden="true"><i id="growbar"></i></div>
+    <p id="finding" class="finding" hidden></p>
+    <div class="sim"><div id="methods" class="methods"></div><div class="dotside"><h3 id="dottitle"></h3><div class="dots" id="dots" role="img"></div><div class="key" id="key"></div></div></div>
+    <p class="muted">"Right call" means the method chose the correct action for that plant. "Treatment missed" means it said "don't spray" when the plant needed treatment or an expert.</p>
+  </div></div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section id="method" class="view" hidden>
+  <div class="top deepflat"><div class="wrap"><h1>How a verdict is made</h1>
+    <ol class="flow">
+      <li><h3>Start with every cause</h3><p>The app starts with every common problem for your plant, plus "something else". More common problems start with slightly higher odds.</p></li>
+      <li><h3>Choose the best check</h3><p>It works out how useful each remaining check is likely to be. Then it asks the one that should settle the spray decision fastest.</p></li>
+      <li><h3>Update the odds</h3><p>Each answer raises the causes that fit it and lowers the others. The maths behind this is called Bayes' rule. No single answer decides the result.</p></li>
+      <li><h3>Decide, or admit doubt</h3><p>The app gives a verdict only when acting looks less risky than asking an expert first. If no spray is needed, it keeps going to find the real cause.</p></li>
+    </ol></div></div>
+  <div class="sheet"><div class="wrap">
+    <div class="two">
+      <div><h2>Both mistakes count</h2>
+        <p>A needless spray wastes money and can make things worse. With spider mites, some insecticides also kill the insects that eat the mites.</p>
+        <p>Waiting can be costly too. The app never says "don't spray" while there is a 3% chance or more of a disease that spreads within days, such as late blight.</p>
+        <p>With the standard settings, it rules out a spray when the chance that one would help falls to about 12% or less. It supports a spray from 65%. You can move both limits on the Diagnose page.</p></div>
+      <div><h2>What it cannot do</h2>
+        <ul class="plain">
+          <li>It covers six kinds of plant and 10 to 12 common leaf problems for each. It does not cover chewed leaves, or problems that only show on fruit, flowers or roots. Rarer problems should end up as "something else", but not always.</li>
+          <li>Its percentages are estimates, based on the signs described in the guides below. They are not measured field data, and no plant expert has reviewed them yet.</li>
+          <li>It has not been tested on real plants. The simulator tests the method, not real-world accuracy.</li>
+          <li>It never recommends a brand or a dose. Rules differ between countries, so always follow the product label and local advice.</li>
+        </ul></div>
+    </div>
+    <div><h2>See every number</h2><p>Choose a plant and a check. The table shows how often the app expects each answer when that problem is the true cause.</p>
+      <div class="pair"><div><label for="plantM" class="lbl">Plant</label><select id="plantM"></select></div><div><label for="pickcheck" class="lbl">Check</label><select id="pickcheck"></select></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Expected answers"><table class="heat" id="heat"></table></div></div>
+    <div><h2 id="srctitle">Where the plant facts come from</h2><ul class="plain sources" id="sources"></ul></div>
+  </div></div>
+</section>
+</main>
+
+<footer><p>Before You Spray gives general guidance. It does not replace a local plant expert. Always use a product exactly as its label says.</p><p>All leaves and 3D plants are computer-made illustrations, not photographs.</p><p class="credit">Designed and developed by <strong>Ishita Parvin</strong></p></footer>
+
+<script src="plants.js"></script>
+<script src="engine.js"></script>
+<script src="knowledge.js"></script>
+<script src="leaves.js"></script>
+<script src="three.min.js"></script>
+<script src="plant3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
